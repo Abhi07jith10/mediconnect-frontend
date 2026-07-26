@@ -1,16 +1,146 @@
-# React + Vite
+# MediConnect — Healthcare Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full stack role-based Healthcare Management System built with React, Node.js, Express and MongoDB.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
+[https://mediconnect-frontend-phi.vercel.app](https://mediconnect-frontend-phi.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 About the Project
+MediConnect connects Doctors, Patients and Pharmacists through a unified platform. Each role has its own dashboard with specific features tailored to their needs.
 
-## React Compiler
+## 👥 User Roles
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🩺 Doctor
+- View all patients with health details
+- Write and send prescriptions
+- View and respond to appointment requests (Accept/Decline)
 
-## Expanding the ESLint configuration
+### 🧑‍⚕️ Patient
+- Register and set up health profile
+- Browse doctors by specialization
+- Book appointments
+- View current medicines and diet plan
+- Track prescription and medicine preparation status live
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 💊 Pharmacist
+- View incoming prescriptions from doctors
+- Update medicine preparation status
+- Notify patient when medicine is ready for collection
+
+## 🔄 Complete Flow
+```
+Patient registers → Books appointment with doctor
+        ↓
+Doctor accepts appointment → Writes prescription
+        ↓
+Pharmacist receives prescription → Prepares medicine
+        ↓
+Patient sees live status → Collects medicine
+```
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React.js
+- React Router DOM
+- Axios
+- Context API
+- Vite
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB + Mongoose
+- JWT Authentication
+- bcryptjs
+
+### Deployment
+- Frontend → Vercel
+- Backend → Render
+- Database → MongoDB Atlas
+
+## ✨ Features
+- ✅ Real authentication with JWT tokens
+- ✅ Password encryption using bcrypt
+- ✅ Role based login with validation
+- ✅ Protected routes
+- ✅ Auto patient profile creation on register
+- ✅ Real time prescription and medicine status tracking
+- ✅ Appointment booking with doctor browse and filter
+- ✅ Persistent login using localStorage
+- ✅ Fully deployed and accessible online
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js installed
+- MongoDB Atlas account
+
+### Frontend Setup
+```bash
+git clone https://github.com/Abhi07jith10/mediconnect-frontend.git
+cd mediconnect-frontend
+npm install
+npm run dev
+```
+
+### Backend Setup
+```bash
+git clone https://github.com/Abhi07jith10/mediconnect-backend.git
+cd mediconnect-backend
+npm install
+npm run dev
+```
+
+### Environment Variables (Backend)
+Create a `.env` file in the backend folder:
+```
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=5000
+```
+
+## 📁 Project Structure
+
+### Frontend
+```
+src/
+  ├── api/            # Axios configuration
+  ├── components/     # Reusable components
+  ├── context/        # Auth Context
+  ├── pages/
+  │   ├── doctor/     # Doctor Dashboard
+  │   ├── patient/    # Patient Dashboard, Browse Doctors, Setup
+  │   └── pharmacist/ # Pharmacist Dashboard
+  ├── App.jsx         # Routes
+  └── main.jsx        # Entry point
+```
+
+### Backend
+```
+mediconnect-backend/
+  ├── controllers/    # Business logic
+  ├── middleware/     # JWT verification
+  ├── models/         # MongoDB schemas
+  ├── routes/         # API endpoints
+  └── server.js       # Entry point
+```
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/auth/register | Register new user |
+| POST | /api/auth/login | Login user |
+| GET | /api/patients | Get all patients |
+| PUT | /api/patients/:id | Update patient |
+| GET | /api/doctors | Get all doctors |
+| POST | /api/appointments | Book appointment |
+| PUT | /api/appointments/:id | Update appointment status |
+| POST | /api/prescriptions | Send prescription |
+| PUT | /api/prescriptions/:id/status | Update medicine status |
+
+## 👨‍💻 Developer
+**Abhijith S Sanal**
+- GitHub: [@Abhi07jith10](https://github.com/Abhi07jith10)
+- Email: abhijithssanal10@gmail.com
